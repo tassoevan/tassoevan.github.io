@@ -8,6 +8,7 @@ em `main` (`.github/workflows/deploy.yml`). Ele tem páginas independentes:
 | `/`             | `index.html`             | `src/*`            | inglês | Página pessoal do Tasso. **Não mexer.**                     |
 | `/edu/`         | `edu/index.html`         | `src/edu/`         | pt-BR  | Materiais de Ciências da Natureza (EF e EM) segundo a BNCC. |
 | `/edu/carrute/` | `edu/carrute/index.html` | `src/edu/carrute/` | pt-BR  | Quiz em equipes para o telão da sala de aula.               |
+| `/edu/fusao/`   | `edu/fusao/index.html`   | `src/edu/fusao/`   | pt-BR  | Jogo de fundir átomos e descobrir os elementos químicos.    |
 | `/cv/`          | `cv/index.html`          | `src/cv/`          | inglês | Currículo do Tasso (dados em `src/cv/cv.ts`).               |
 | `/indi/`        | `indi/index.html`        | `src/indi/`        | pt-BR  | Cantinho pessoal para a Indi (`noindex`).                   |
 
@@ -37,8 +38,8 @@ Rode `yarn build`, `yarn lint` e `yarn format:check` antes de concluir qualquer 
   nova página em diretório precisa de um redirecionamento equivalente em `public/<nome>.html`.
   No `yarn dev` e no `yarn preview`, o plugin `trailingSlashRedirect` do `vite.config.ts` faz o
   mesmo para toda entrada em diretório.
-  Exemplo: `/edu/carrute` é redirecionado por `public/edu/carrute.html`, e `/cv`, por `public/cv.html`
-  (e `/indi`, por `public/indi.html`).
+  Exemplo: `/edu/carrute` é redirecionado por `public/edu/carrute.html`, `/edu/fusao`, por
+  `public/edu/fusao.html`, e `/cv`, por `public/cv.html` (e `/indi`, por `public/indi.html`).
 
 ### 2. Fidelidade à BNCC
 

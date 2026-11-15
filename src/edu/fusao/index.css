@@ -1,0 +1,72 @@
+@import '../index.css';
+
+@theme {
+  /**
+   * atom colors: 12 hues, 30° apart in OKLCH at the same lightness (L 0.5), muted to sit with the
+   * educampo palette; white text passes WCAG AA on all of them (contrast 5.6 or more)
+   */
+  --color-atom-0: #a03f3c;
+  --color-atom-1: #964d09;
+  --color-atom-2: #7d5e07;
+  --color-atom-3: #626a09;
+  --color-atom-4: #27762f;
+  --color-atom-5: #107460;
+  --color-atom-6: #02717a;
+  --color-atom-7: #046b96;
+  --color-atom-8: #3e5fad;
+  --color-atom-9: #6a51a4;
+  --color-atom-10: #87458b;
+  --color-atom-11: #9a3e67;
+
+  --animate-pop: pop 300ms ease-out;
+
+  @keyframes pop {
+    from {
+      scale: 0.6;
+      opacity: 0;
+    }
+  }
+}
+
+/* fusion burst: a flash, a shockwave and particles flying out from the new atom */
+@theme {
+  --animate-burst-flash: burst-flash 400ms ease-out both;
+  --animate-burst-wave: burst-wave 600ms ease-out both;
+  --animate-burst-particle: burst-particle 800ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+
+  @keyframes burst-flash {
+    from {
+      scale: 0.6;
+      opacity: 0.9;
+    }
+    to {
+      scale: 1.6;
+      opacity: 0;
+    }
+  }
+
+  @keyframes burst-wave {
+    from {
+      scale: 0.9;
+      opacity: 0.9;
+    }
+    to {
+      scale: var(--wave-scale, 2.4);
+      opacity: 0;
+    }
+  }
+
+  @keyframes burst-particle {
+    from {
+      transform: rotate(var(--angle)) translateY(0) scale(1);
+      opacity: 1;
+    }
+    60% {
+      opacity: 1;
+    }
+    to {
+      transform: rotate(var(--angle)) translateY(calc(-1 * var(--distance))) scale(0.4);
+      opacity: 0;
+    }
+  }
+}

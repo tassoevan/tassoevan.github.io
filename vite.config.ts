@@ -10,6 +10,7 @@ const pages = {
   main: resolve(import.meta.dirname, "index.html"),
   edu: resolve(import.meta.dirname, "edu/index.html"),
   carrute: resolve(import.meta.dirname, "edu/carrute/index.html"),
+  fusao: resolve(import.meta.dirname, "edu/fusao/index.html"),
   cv: resolve(import.meta.dirname, "cv/index.html"),
   indi: resolve(import.meta.dirname, "indi/index.html"),
 };
