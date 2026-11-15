@@ -24,14 +24,22 @@ function newSeed() {
   return Math.floor(Math.random() * 2 ** 32);
 }
 
-function Button({ className, ...props }: Readonly<ComponentProps<'button'>>) {
+// `filled` picks the colors here, instead of overriding them through `className`: two utilities for
+// the same property (say, `text-primary` and `text-background`) would both apply, and whichever
+// Tailwind emits last would win.
+function Button({
+  filled = false,
+  className,
+  ...props
+}: Readonly<ComponentProps<'button'> & { filled?: boolean }>) {
   return (
     <button
       type='button'
       {...props}
       className={clsx(
-        'border-primary text-primary cursor-pointer rounded-lg border-2 px-4 py-2 font-semibold disabled:cursor-not-allowed disabled:opacity-50',
+        'border-primary cursor-pointer rounded-lg border-2 px-4 py-2 font-semibold disabled:cursor-not-allowed disabled:opacity-50',
         'focus-visible:outline-foreground focus-visible:outline-2 focus-visible:outline-offset-2',
+        filled ? 'bg-primary text-background' : 'text-primary',
         className,
       )}
     />
@@ -150,10 +158,7 @@ export default function Game() {
         {state.score} pontos
         {state.score > 0 && state.score >= progress.bestScore && ' (recorde!)'}
       </p>
-      <Button
-        className='bg-primary text-background'
-        onClick={() => dispatch({ type: 'restart', seed: newSeed() })}
-      >
+      <Button filled onClick={() => dispatch({ type: 'restart', seed: newSeed() })}>
         Jogar de novo
       </Button>
     </div>
