@@ -16,10 +16,6 @@ Todas as entradas estão declaradas em `build.rollupOptions.input` no `vite.conf
 
 ## Comandos
 
-- `yarn dev`: servidor local (`/` e `/edu/`)
-- `yarn build`: checagem de tipos + build em `dist/`
-- `yarn lint` / `yarn format` / `yarn format:check`: Oxlint e Oxfmt
-
 Rode `yarn build`, `yarn lint` e `yarn format:check` antes de concluir qualquer alteração.
 
 ## Restrições
@@ -72,18 +68,7 @@ Rode `yarn build`, `yarn lint` e `yarn format:check` antes de concluir qualquer 
 - Publique apenas materiais próprios ou com licença que permita a redistribuição, e dê o crédito.
   Para conteúdo de terceiros sem licença clara, use um link, não uma cópia.
 
-### 4. Quiz (`/edu/carrute/`)
-
-- O quiz é jogado em equipes, no telão: cada equipe levanta cartões com as letras A–D, e quem
-  conduz marca as equipes que acertaram. Não há conexão entre aparelhos nem servidor, e deve
-  continuar assim (veja a seção 5).
-- As perguntas ficam em `QUIZ`, no arquivo `src/edu/carrute/quiz.ts`. O quiz atual é um exemplo
-  provisório (`draft: true`), que exibe um aviso na tela. Ao cadastrar as perguntas do professor,
-  remova o `draft`. Associe habilidades da BNCC (`skills`) só quando o professor confirmar.
-- É inspirado no Kahoot!, mas **não** use o nome, o logotipo, as cores, as formas ou os sons do
-  Kahoot!, que são marcas registradas. Use a paleta do site.
-
-### 5. Privacidade e segurança dos estudantes (LGPD e ECA)
+### 4. Privacidade e segurança dos estudantes (LGPD e ECA)
 
 - Nenhum dado pessoal de estudantes: nomes, fotos, vídeos, notas, turmas identificáveis, e-mails
   ou trabalhos sem anonimização.
@@ -91,25 +76,13 @@ Rode `yarn build`, `yarn lint` e `yarn format:check` antes de concluir qualquer 
   Prefira links a iframes de terceiros.
 - Sem formulários ou coleta de dados. O site é estático (GitHub Pages) e não tem backend.
 
-### 6. Acessibilidade e alcance
+### 5. Acessibilidade e alcance
 
 - Muitos estudantes acessam pelo celular, em conexões lentas ou com franquia de dados. Mantenha
   `/edu` leve: não adicione dependências sem pedir, nem imagens pesadas ou fontes externas.
 - Siga a WCAG 2.1 AA: contraste suficiente nos temas claro e escuro, texto alternativo em
   imagens, HTML semântico (títulos em ordem, listas, `<time>`), navegação por teclado e layout
   responsivo.
-
-## Convenções de código em `src/edu/`
-
-- **Código TypeScript sempre em inglês**: identificadores, nomes de arquivos, chaves e valores
-  de tipos e comentários (`Content`, `skills`, `thematicUnit`, `'matter-and-energy'`). Não use
-  português no código.
-- O português fica restrito ao que o público lê: rótulos e textos da interface (por exemplo,
-  `STAGE_LABELS` e `THEMATIC_UNIT_LABELS`), dados dos conteúdos (`title`, `summary`) e o HTML.
-  Siglas e códigos oficiais da BNCC (`EF`, `EM`, `EF06CI01`) são mantidos como estão.
-- Estilo do Oxfmt (aspas simples, inclusive em JSX). Classes Tailwind usando as cores do tema
-  definidas em `src/edu/index.css` (paleta "educampo"), sem cores soltas.
-- Links externos com `ExternalLink` (`src/components/ExternalLink.tsx`).
 
 ## Git e publicação
 
