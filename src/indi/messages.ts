@@ -127,11 +127,11 @@ export const KID_LINES = {
     dusty: ['Pôdi, pôdi! kkkkkk', 'Tá pôdi, pôdi!'],
     sibling: ['Irmãozinho! Irmãozinho! 👶', 'Ou irmãzinha! Tanto faz! 👶'],
     roller: ['Mãe, olha! Sem as mãos! 🛼', 'Eu ando mais rápido que a Lolô!'],
-    // Playing ball with Tazo.
+    // Playing ball with Tazo, which she stops to tell a story, as always.
     ball: [
-      'Mãe, olha! Eu chutei longe! ⚽',
-      'Tazo, passa pra mim! Passa!',
-      'Eu jogo melhor que a Lolô, quer ver?',
+      'Peraí! Antes de chutar, deixa eu contar uma coisa…',
+      'Tazo, sabe o que aconteceu no recreio? Então, primeiro…',
+      'Uma vez eu chutei tão longe que… não, peraí, vou começar do começo.',
     ],
     any: [
       'Mãe, mãe, mãe! Sabe o que aconteceu?',
