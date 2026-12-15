@@ -127,6 +127,12 @@ export const KID_LINES = {
     dusty: ['Pôdi, pôdi! kkkkkk', 'Tá pôdi, pôdi!'],
     sibling: ['Irmãozinho! Irmãozinho! 👶', 'Ou irmãzinha! Tanto faz! 👶'],
     roller: ['Mãe, olha! Sem as mãos! 🛼', 'Eu ando mais rápido que a Lolô!'],
+    // Playing ball with Tazo.
+    ball: [
+      'Mãe, olha! Eu chutei longe! ⚽',
+      'Tazo, passa pra mim! Passa!',
+      'Eu jogo melhor que a Lolô, quer ver?',
+    ],
     any: [
       'Mãe, mãe, mãe! Sabe o que aconteceu?',
       'Posso contar uma coisa? São só três. Talvez quatro.',
@@ -141,6 +147,7 @@ export const KID_LINES = {
     sibling: ['Au au! (tradução: irmãozinho!) 👶'],
     cartwheel: ['Tcharam! 🤸', 'Au! Tcharam! 🤸'],
     roller: ['Uiiii! 🛼', 'Au au! (tradução: me espera!) 🛼'],
+    ball: ['Au au! (tradução: joga a bola!) ⚽', 'Au! Au! (tradução: eu busco!) 🐶'],
     any: ['Au au! 🐶', 'Au? (tradução: brinca comigo?)', 'Au au au! (tradução: oi!)'],
   },
 } as const satisfies Record<
@@ -167,3 +174,47 @@ export const MATH_FACTS: readonly string[] = [
   'Diz a lenda que Gauss, ainda criança, somou de 1 a 100 de cabeça: dá 5050.',
   'De todas as figuras com o mesmo perímetro, o círculo é a que tem a maior área.',
 ];
+
+// Tazo, the pocket Tasso. He talks like the original, a little more needy.
+export const TAZO_LINES = {
+  hello: [
+    'Oi, bijuzinha! Veio me ver? 🥹',
+    'Oba, você chegou!',
+    'Oi, meu biju! Tava te esperando.',
+  ],
+  missed: [
+    'Senti saudade! Mas tudo bem, eu me virei. 🥹',
+    'Oba, você voltou! Vem cá me dar um oi.',
+  ],
+  asleep: ['zzz… bijuzinha… zzz', 'zzz… mais cinco minutinhos… zzz'],
+  eatAcai: ['Açaí! Já disse que te amo hoje? 💜', 'Nham! Obrigado, bijuzinha! 😋'],
+  eatCocoa: ['Chocolate quente! Quentinho igual abraço. ☕', 'Hmm, que delícia! 😋'],
+  full: ['Tô cheinho, bijuzinha! Mas obrigado 🤍', 'Mais nada, senão eu rolo! 😅'],
+  play: ['Uhuu! De novo! ⚽', 'Pega! Pega!', 'Joga pra mim!'],
+  // With both girls there, the ball goes over his head.
+  playMiddle: ['Bobinho! Eu fico no meio! ⚽', 'Ei, joga baixo! Eu sou pequeno! 😅'],
+  tired: ['Tô sem pilha… me põe pra dormir? 🥱', 'Cansei, bijuzinha. Soninho?'],
+  pet: ['Hihi, cócegas! 🥰', 'Mais carinho, por favor.', 'Te amo, sabia?', 'Ai, que bom 🤍'],
+  bath: ['Banho de espuma! 🫧', 'Cheirosinho de novo!', 'Esfrega as costas também!'],
+  sleep: ['Boa noite, bijuzinha… 🌙', 'Só cinco minutinhos… zzz'],
+  notSleepy: ['Sono nenhum! Bora brincar? 😄', 'Dormir agora? Tô ligadão!'],
+  wake: ['Bom dia, bijuzinha! ☀️', 'Dormi feito um anjo!'],
+  // He cares for her too.
+  chat: [
+    'Já bebeu água hoje? 💧',
+    'Você tá linda hoje. Eu conferi.',
+    'Eu sou o Tasso de bolso. O original te ama ainda mais.',
+    'Se o dia tá pesado, pode me apertar. Sou pequeno, mas aguento.',
+    'Hoje você não precisa dar conta de tudo.',
+  ],
+  belly: ['Tô com fominha… 🥺', 'Minha barriga roncou!'],
+  energy: ['Tô com soninho… 🥱', 'Meus olhinhos tão fechando…'],
+  joy: ['Brinca comigo? 🥺', 'Tô entediado…'],
+  clean: ['Acho que tô precisando de um banho… 😅', 'Tô com cheirinho de meia!'],
+  // Notifications, after she has been away for a while.
+  notify: [
+    'Psiu… o Tazo tá com saudade 🥺',
+    'Tem um mor de bolso te esperando 🤍',
+    'O Tazo quer um carinho. Passa lá?',
+  ],
+};

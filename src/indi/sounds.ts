@@ -28,6 +28,7 @@ export type Sound =
   | 'roller'
   | 'boopTasso'
   | 'boopIndi'
+  | 'bath'
   | 'toggle';
 
 const STORAGE_KEY = 'indi:sound';
@@ -250,6 +251,19 @@ const SOUNDS: Record<Sound, () => void> = {
     ),
   boopTasso: () => tone({ freq: 520, to: 260, duration: 0.18, type: 'triangle', volume: 0.5 }),
   boopIndi: () => tone({ freq: 780, to: 460, duration: 0.18, type: 'triangle', volume: 0.5 }),
+  // Bubbles popping at random, over running water.
+  bath: () => {
+    whoosh({ from: 1800, to: 2600, duration: 1.4, volume: 0.15 });
+    Array.from({ length: 7 }, (_, i) => i).forEach((i) =>
+      tone({
+        freq: 900 + Math.random() * 900,
+        to: 1600 + Math.random() * 800,
+        at: 0.15 + i * 0.17 + Math.random() * 0.06,
+        duration: 0.06,
+        volume: 0.25,
+      }),
+    );
+  },
   toggle: () => tone({ freq: E5, duration: 0.15, volume: 0.3 }),
 };
 

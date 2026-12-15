@@ -287,6 +287,27 @@ body {
   animation: float-up 2.8s ease-out infinite;
 }
 
+/* Tazo */
+
+.float-bubble {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: float-up 1.6s ease-out 2 both;
+}
+
+.ball-pass {
+  animation: ball-pass-x 1.5s linear 2;
+}
+
+/* Bounces up and down twice for each trip across, peaking in the middle of it. */
+.ball-pass > g {
+  animation: ball-pass-y 0.75s 4;
+}
+
+.meter-low {
+  animation: meter-blink 1.6s ease-in-out infinite;
+}
+
 .speech-bubble {
   animation: pop 0.25s ease-out;
 }
@@ -565,6 +586,34 @@ body {
   }
 }
 
+@keyframes ball-pass-x {
+  0%,
+  100% {
+    transform: translateX(calc(var(--reach) * -1));
+  }
+  50% {
+    transform: translateX(var(--reach));
+  }
+}
+
+@keyframes ball-pass-y {
+  0%,
+  100% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+  50% {
+    transform: translateY(calc(var(--height) * -1));
+    animation-timing-function: ease-in;
+  }
+}
+
+@keyframes meter-blink {
+  50% {
+    opacity: 0.45;
+  }
+}
+
 @keyframes pop {
   from {
     scale: 0.6;
@@ -611,7 +660,10 @@ body {
   .guest-enter-right,
   .guest-enter-up,
   .speech-bubble,
-  .note-card {
+  .note-card,
+  .ball-pass,
+  .ball-pass > g,
+  .meter-low {
     animation: none;
   }
 
@@ -627,6 +679,7 @@ body {
   .float-heart,
   .float-star,
   .float-zzz,
+  .float-bubble,
   .flork-steam,
   .dust-puff {
     animation-name: fade;

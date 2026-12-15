@@ -3,10 +3,12 @@ import type { CSSProperties } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import type { Arms, Character, Eyes, Item, Kid, Mouth, Pose } from './components/flork';
 import { Indi, Jojo, Lolo, Nana, Tasso } from './components/flork';
+import ActionButton from './components/ActionButton';
 import InstallButton from './components/InstallButton';
 import Scene from './components/Scene';
 import { BREATH, KID_LINES, LINES, MATH_FACTS, NOTES, TAP_HINT_LINES } from './messages';
 import { drawNote } from './noteDeck';
+import { pick } from './random';
 import type { Sound } from './sounds';
 import { isSoundEnabled, playSound, setSoundEnabled } from './sounds';
 import { hasTapped, rememberTap } from './tapHint';
@@ -129,12 +131,6 @@ const BREATH_PHASE_DURATION = 4000;
 
 type Speech = Readonly<{ id: number; who: Character | 'both'; text: string }>;
 
-// Picks a random item, avoiding the previous one when there is a choice.
-function pick<T>(items: readonly T[], previous?: T): T {
-  const candidates = items.length > 1 ? items.filter((item) => item !== previous) : items;
-  return candidates[Math.floor(Math.random() * candidates.length)];
-}
-
 // Decides at random which of the girls show up, so their visits stay a surprise.
 function castFor(type: Action): readonly Guest[] {
   const roll = Math.random();
@@ -235,31 +231,6 @@ const SPEECH_POSITIONS: Record<Speech['who'], CSSProperties> = {
   nana: { left: '3%' },
   lolo: { right: '3%' },
 };
-
-function ActionButton({
-  emoji,
-  label,
-  pressed,
-  onClick,
-}: Readonly<{ emoji: string; label: string; pressed?: boolean; onClick: () => void }>) {
-  return (
-    <button
-      type='button'
-      aria-pressed={pressed}
-      onClick={onClick}
-      className={clsx(
-        'flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 px-2 py-3 font-semibold transition active:scale-95',
-        'border-primary text-primary bg-surface aria-pressed:bg-primary aria-pressed:text-background',
-        'focus-visible:outline-foreground focus-visible:outline-2 focus-visible:outline-offset-2',
-      )}
-    >
-      <span aria-hidden className='text-3xl'>
-        {emoji}
-      </span>
-      {label}
-    </button>
-  );
-}
 
 export default function App() {
   const [action, setAction] = useState<ActionState | null>(null);
@@ -603,7 +574,9 @@ export default function App() {
   return (
     <div className='mx-auto flex min-h-dvh max-w-xl flex-col gap-4 px-4 py-6'>
       <header className='relative'>
-        <h1 className='text-primary text-center text-2xl font-bold'>Cantinho da Indi</h1>
+        <h1 tabIndex={-1} className='text-primary text-center text-2xl font-bold outline-none'>
+          Cantinho da Indi
+        </h1>
         <button
           type='button'
           aria-label='Som'
@@ -740,6 +713,16 @@ export default function App() {
           <ActionButton emoji='🌬️' label='Respirar' pressed={breathing} onClick={toggleBreathing} />
           <ActionButton emoji='🤪' label='Bobeira' onClick={silly} />
         </div>
+
+        <a
+          href='#tazo'
+          className='border-primary text-primary bg-surface focus-visible:outline-foreground flex items-center justify-center gap-3 rounded-2xl border-2 px-4 py-3 text-lg font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-95'
+        >
+          <span aria-hidden className='text-3xl'>
+            🤏
+          </span>
+          Cuidar do Tazo, o mor de bolso
+        </a>
       </main>
 
       <footer className='text-muted mt-auto flex flex-col gap-4 text-center text-sm'>

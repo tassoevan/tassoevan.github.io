@@ -14,3 +14,4 @@ export { default as Jojo } from './Jojo';
 export { default as Lolo } from './Lolo';
 export { default as Nana } from './Nana';
 export { default as Tasso } from './Tasso';
+export { default as Tazo } from './Tazo';
