@@ -6,7 +6,7 @@ import { Lolo, Nana, Tazo } from '../components/flork';
 import { KID_LINES, TAZO_LINES } from '../messages';
 import { pick } from '../random';
 import type { Sound } from '../sounds';
-import { isSoundEnabled, playSound, setSoundEnabled } from '../sounds';
+import { isSoundEnabled, kidSound, playSound, setSoundEnabled } from '../sounds';
 import { shareWithWorker } from './reminders';
 import RemindersButton from './RemindersButton';
 import type { Playmate } from './Room';
@@ -41,7 +41,6 @@ const DURATIONS: Record<Action, number> = { eat: 3000, play: 3000, pet: 2400, ba
 const SPEECH_DURATION = 4500;
 // A moment after arriving to play, one of the girls has something to say.
 const PLAYMATE_LINE_DELAY = 1300;
-const PLAYMATE_SOUNDS: Record<Playmate, Sound> = { nana: 'boopIndi', lolo: 'bark' };
 // Tazo talks from the middle; the girls, from their side of the room.
 const BUBBLE_POSITIONS: Record<Speaker, string> = {
   tazo: 'left-1/2 max-w-[80%] -translate-x-1/2',
@@ -167,14 +166,20 @@ export default function TazoScreen() {
     if (!playmates?.length) return;
     const timeout = setTimeout(() => {
       const { character } = pick(playmates);
-      say(KID_LINES[character].ball, PLAYMATE_SOUNDS[character], character);
+      sayKid(character, KID_LINES[character].ball);
     }, PLAYMATE_LINE_DELAY);
     return () => clearTimeout(timeout);
   }, [current]);
 
-  function say(lines: readonly string[], sound?: Sound, who: Speaker = 'tazo') {
-    setSpeech((previous) => ({ id: Date.now(), who, text: pick(lines, previous?.text) }));
+  function say(lines: readonly string[], sound?: Sound) {
+    setSpeech((previous) => ({ id: Date.now(), who: 'tazo', text: pick(lines, previous?.text) }));
     if (sound) playSound(sound);
+  }
+
+  function sayKid(character: Playmate, lines: readonly string[]) {
+    const text = pick(lines);
+    setSpeech({ id: Date.now(), who: character, text });
+    playSound(kidSound(character, text));
   }
 
   const act = (type: Action, delta: Parameters<typeof change>[1], extra?: Partial<Current>) => {
@@ -200,8 +205,7 @@ export default function TazoScreen() {
     say(playmates.length > 1 ? TAZO_LINES.playMiddle : TAZO_LINES.play, 'jump');
   };
 
-  const tapPlaymate = (character: Playmate) =>
-    say(KID_LINES[character].any, PLAYMATE_SOUNDS[character], character);
+  const tapPlaymate = (character: Playmate) => sayKid(character, KID_LINES[character].any);
 
   const pet = () => {
     if (taz.asleep) return say(TAZO_LINES.asleep, 'boopTasso');

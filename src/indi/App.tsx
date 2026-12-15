@@ -10,7 +10,7 @@ import { BREATH, KID_LINES, LINES, MATH_FACTS, NOTES, TAP_HINT_LINES } from './m
 import { drawNote } from './noteDeck';
 import { pick } from './random';
 import type { Sound } from './sounds';
-import { isSoundEnabled, playSound, setSoundEnabled } from './sounds';
+import { isSoundEnabled, kidSound, playSound, setSoundEnabled } from './sounds';
 import { hasTapped, rememberTap } from './tapHint';
 
 type Move = 'dance' | 'jump' | 'spin' | 'trip';
@@ -298,8 +298,9 @@ export default function App() {
     const timeout = setTimeout(() => {
       const guest = pick(action.guests);
       const { character } = guest;
-      setSpeech({ id: Date.now(), who: character, text: kidLine(guest, action) });
-      playSound(character === 'lolo' ? 'bark' : 'boopIndi');
+      const text = kidLine(guest, action);
+      setSpeech({ id: Date.now(), who: character, text });
+      playSound(kidSound(character, text));
     }, GUEST_LINE_DELAY);
     return () => clearTimeout(timeout);
   }, [action]);
@@ -417,8 +418,9 @@ export default function App() {
       return;
     }
     setKidBoop({ id: Date.now(), character });
-    say(character, KID_LINES[character].any);
-    playSound(character === 'lolo' ? 'bark' : 'boopIndi');
+    const text = pick(KID_LINES[character].any, speech?.text);
+    setSpeech({ id: Date.now(), who: character, text });
+    playSound(kidSound(character, text));
   };
 
   // While breathing, the bubble guides the rhythm instead of showing reactions.

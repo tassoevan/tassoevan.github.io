@@ -1,5 +1,7 @@
 // Every sound is synthesized with the Web Audio API, so the page downloads no audio files.
 
+import type { Kid } from './components/flork';
+
 export type Sound =
   | 'hug'
   | 'pout'
@@ -28,6 +30,7 @@ export type Sound =
   | 'roller'
   | 'boopTasso'
   | 'boopIndi'
+  | 'boopLolo'
   | 'bath'
   | 'toggle';
 
@@ -251,6 +254,7 @@ const SOUNDS: Record<Sound, () => void> = {
     ),
   boopTasso: () => tone({ freq: 520, to: 260, duration: 0.18, type: 'triangle', volume: 0.5 }),
   boopIndi: () => tone({ freq: 780, to: 460, duration: 0.18, type: 'triangle', volume: 0.5 }),
+  boopLolo: () => tone({ freq: 1040, to: 620, duration: 0.14, type: 'triangle', volume: 0.45 }),
   // Bubbles popping at random, over running water.
   bath: () => {
     whoosh({ from: 1800, to: 2600, duration: 1.4, volume: 0.15 });
@@ -266,6 +270,12 @@ const SOUNDS: Record<Sound, () => void> = {
   },
   toggle: () => tone({ freq: E5, duration: 0.15, volume: 0.3 }),
 };
+
+// What a girl sounds like when she speaks: Lolô barks only when the line has a bark in it.
+export function kidSound(character: Kid, line: string): Sound {
+  if (character !== 'lolo') return 'boopIndi';
+  return /\bAu\b/.test(line) ? 'bark' : 'boopLolo';
+}
 
 export function playSound(sound: Sound) {
   if (!enabled) return;
