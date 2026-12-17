@@ -41,7 +41,7 @@ export default function RemindersButton() {
         className='border-primary text-primary bg-surface aria-pressed:bg-primary aria-pressed:text-background focus-visible:outline-foreground flex cursor-pointer items-center gap-2 rounded-full border-2 px-4 py-2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50'
       >
         <span aria-hidden>{on ? '🔔' : '🔕'}</span>
-        Avisos do Tazo
+        Avisos do Tazinho
       </button>
       <p id='reminders-status' aria-live='polite'>
         {STATUS[status]}

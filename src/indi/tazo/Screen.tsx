@@ -108,8 +108,8 @@ function Meter({ need, value }: Readonly<{ need: Need; value: number }>) {
 }
 
 function together(days: number) {
-  if (days === 0) return 'O Tazo chegou hoje! 🐣';
-  return `O Tazo está com você há ${days} ${days === 1 ? 'dia' : 'dias'}. 🤍`;
+  if (days === 0) return 'O Tazinho chegou hoje! 🐣';
+  return `O Tazinho está com você há ${days} ${days === 1 ? 'dia' : 'dias'}. 🤍`;
 }
 
 export default function TazoScreen() {
