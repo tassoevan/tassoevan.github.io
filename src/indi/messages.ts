@@ -130,7 +130,7 @@ export const KID_LINES = {
     // Playing ball with Tazo, which she stops to tell a story, as always.
     ball: [
       'Peraí! Antes de chutar, deixa eu contar uma coisa…',
-      'Tazo, sabe o que aconteceu no recreio? Então, primeiro…',
+      'Tazinho, sabe o que aconteceu no recreio? Então, primeiro…',
       'Uma vez eu chutei tão longe que… não, peraí, vou começar do começo.',
     ],
     any: [
@@ -224,8 +224,8 @@ export const TAZO_LINES = {
   clean: ['Acho que tô precisando de um banho… 😅', 'Tô com cheirinho de meia!'],
   // Notifications, after she has been away for a while.
   notify: [
-    'Psiu… o Tazo tá com saudade 🥺',
+    'Psiu… o Tazinho tá com saudade 🥺',
     'Tem um mor de bolso te esperando 🤍',
-    'O Tazo quer um carinho. Passa lá?',
+    'O Tazinho quer um carinho. Passa lá?',
   ],
 };

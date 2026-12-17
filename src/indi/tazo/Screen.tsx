@@ -278,7 +278,7 @@ export default function TazoScreen() {
           <span aria-hidden>←</span>
         </a>
         <h1 tabIndex={-1} className='text-primary text-center text-2xl font-bold outline-none'>
-          Tazo
+          Tazinho
         </h1>
         <button
           type='button'

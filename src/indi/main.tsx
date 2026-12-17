@@ -25,7 +25,7 @@ function Root() {
 
   const tazo = hash === TAZO_HASH;
   useEffect(() => {
-    document.title = tazo ? `Tazo · ${TITLE}` : TITLE;
+    document.title = tazo ? `Tazinho · ${TITLE}` : TITLE;
   }, [tazo]);
 
   return tazo ? <TazoScreen /> : <App />;

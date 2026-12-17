@@ -93,7 +93,7 @@ async function remind() {
   const windows = await self.clients.matchAll({ type: 'window' });
   if (windows.some((client) => client.visibilityState === 'visible')) return;
 
-  await self.registration.showNotification('Tazo', {
+  await self.registration.showNotification('Tazinho', {
     body: lines[Math.floor(Math.random() * lines.length)],
     icon: '/indi/icon-192.png',
     tag: 'tazo',
