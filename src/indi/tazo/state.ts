@@ -18,9 +18,9 @@ export type TazoState = Readonly<{
 export const NEEDS: readonly Need[] = ['belly', 'energy', 'joy', 'clean'];
 
 // Points lost (or, for sleeping energy, gained) per hour. Made for one visit a day: after a full
-// day away he is low on everything and asks for care, but never empty after a single night.
-// Sleeping refills his energy in about five hours.
-const AWAKE_RATES: Stats = { belly: -3, energy: -2.5, joy: -3, clean: -2 };
+// day away he is hungry, bored and asks for care, but never empty after a single night. Energy
+// drains slowest, so he is not always asking for bed. Sleeping refills it in about five hours.
+const AWAKE_RATES: Stats = { belly: -3, energy: -1.25, joy: -3, clean: -2 };
 const ASLEEP_RATES: Stats = { belly: -1, energy: 20, joy: -0.5, clean: -0.5 };
 
 const HOUR = 60 * 60 * 1000;
