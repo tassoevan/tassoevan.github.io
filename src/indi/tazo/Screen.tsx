@@ -201,7 +201,7 @@ export default function TazoScreen() {
     const nana: Guest = { character: 'nana', accessory: Math.random() < 0.5 };
     const lolo: Guest = { character: 'lolo', accessory: Math.random() < 0.4 };
     const playmates = roll < 0.4 ? [nana, lolo] : roll < 0.7 ? [nana] : [lolo];
-    act('play', { joy: 30, energy: -10, belly: -5, clean: -5 }, { playmates });
+    act('play', { joy: 30, energy: -5, belly: -5, clean: -5 }, { playmates });
     say(playmates.length > 1 ? TAZO_LINES.playMiddle : TAZO_LINES.play, 'jump');
   };
 
